@@ -28,5 +28,5 @@ async function load(){
   if(limits.status==="fulfilled"){const d=limits.value;const text=JSON.stringify(d);const m=text.match(/(?:accounts|limit)[^0-9]{0,20}(\\d+)/i);$("accountLimit").textContent=m?m[1]:"Available";}else $("accountLimit").textContent="—";
 }
 $("refresh").addEventListener("click",load);
-$("linkForm").addEventListener("submit",async e=>{e.preventDefault();const out=$("linkResult");try{const payload=JSON.parse($("payload").value||"{}");const r=await fetch("/api/accounts/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");out.textContent=JSON.stringify(d,null,2);out.classList.remove("hidden");load()}catch(err){showError(err.message)}});
+$("linkForm").addEventListener("submit",async e=>{e.preventDefault();const out=$("linkResult");try{const payload=JSON.parse($("payload").value||"{}");const r=await fetch("/api/accounts/add",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const text=await r.text(); const d=JSON.parse(text);if(!r.ok)throw new Error(d.error||"Request failed");out.textContent=JSON.stringify(d,null,2);out.classList.remove("hidden");load()}catch(err){showError(err.message)}});
 load();
