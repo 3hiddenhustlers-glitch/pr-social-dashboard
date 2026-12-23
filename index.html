@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PR.SOCIAL Worker Desk</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">PR</span><div><b>PR.SOCIAL</b><small>WORKER DESK</small></div></div>
+    <nav><a class="active" href="#overview">Overview</a><a href="#services">Services</a><a href="#accounts">Accounts</a><a href="#connect">Connect account</a></nav>
+    <div class="side-note">Private API dashboard<br><small>Token stays on this server.</small></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">CONTROL PANEL</p><h1>Worker dashboard</h1><p class="muted">Your PR.SOCIAL API at a glance.</p></div><button id="refresh" class="secondary">↻ Refresh data</button></header>
+    <section class="stats" id="overview">
+      <article class="stat"><span>API STATUS</span><strong id="apiStatus">Checking…</strong><small id="apiHint">Connecting to PR.SOCIAL</small></article>
+      <article class="stat"><span>AVAILABLE SERVICES</span><strong id="serviceCount">—</strong><small>Returned by the API</small></article>
+      <article class="stat"><span>LINKED ACCOUNTS</span><strong id="accountCount">—</strong><small>Current account list</small></article>
+      <article class="stat"><span>ACCOUNT LIMIT</span><strong id="accountLimit">—</strong><small>API account limit</small></article>
+    </section>
+    <section class="panel" id="services"><div class="panel-head"><div><p class="eyebrow">CATALOGUE</p><h2>Services</h2></div><span class="pill">GET /services</span></div><div id="servicesView" class="empty">Loading services…</div></section>
+    <section class="panel" id="accounts"><div class="panel-head"><div><p class="eyebrow">CONNECTED FLEET</p><h2>Accounts</h2></div><span class="pill">GET /accounts</span></div><div id="accountsView" class="empty">Loading accounts…</div></section>
+    <section class="panel" id="connect"><div class="panel-head"><div><p class="eyebrow">ACCOUNT SETUP</p><h2>Link an account</h2></div><span class="pill">POST /accounts/add</span></div>
+      <p class="muted">The API documentation indicates account linking is done once per fleet change. Enter the exact fields required by your PR.SOCIAL account documentation.</p>
+      <form id="linkForm"><label>Request JSON payload</label><textarea id="payload" spellcheck="false" placeholder='{"username":"your_username"}'></textarea><button type="submit">Send link request</button></form>
+      <pre id="linkResult" class="result hidden"></pre>
+    </section>
+    <div id="notice" class="notice hidden"></div>
+    <footer>PR.SOCIAL API v1 · Requests are sent through your private local server.</footer>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>
