@@ -5,7 +5,7 @@ const path = require("path");
 const PORT = Number(process.env.PORT || 3000);
 const API_BASE = (process.env.PR_SOCIAL_API_BASE || "https://api.pr.social/api/v1").replace(/\/+$/, "");
 const TOKEN = process.env.PR_SOCIAL_API_TOKEN || "";
-const PUBLIC_DIR = path.join(__dirname, "public");
+const PUBLIC_DIR = __dirname;
 
 const mime = { ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".js":"application/javascript; charset=utf-8", ".json":"application/json; charset=utf-8" };
 
