@@ -11,7 +11,7 @@ const mime = { ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf
 
 function send(res, status, body, type="application/json; charset=utf-8") {
   res.writeHead(status, {"Content-Type": type, "Cache-Control":"no-store"});
-  res.end(typeof body === "string" ? body : JSON.stringify(body));
+  res.end(Buffer.isBuffer(body) ? body : (typeof body === "string" ? body : JSON.stringify(body)));
 }
 async function apiGet(endpoint, needsToken=true) {
   const url = new URL(API_BASE + endpoint);
